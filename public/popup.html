@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick PiP</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <h1>Quick PiP</h1>
+          <p>Keep the good part in view.</p>
+        </div>
+      </header>
+
+      <section class="panel" aria-label="Settings">
+        <label class="setting-row">
+          <span>
+            <strong>Auto Picture-in-Picture</strong>
+            <small>Float playing videos when you switch tabs</small>
+          </span>
+          <span class="switch">
+            <input id="global-toggle" type="checkbox" />
+            <span class="track" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <div class="divider"></div>
+
+        <label class="setting-row site-row" id="site-row">
+          <span>
+            <strong>This site</strong>
+            <small id="site-name">Loading…</small>
+          </span>
+          <span class="switch">
+            <input id="site-toggle" type="checkbox" />
+            <span class="track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <button id="enter-pip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5.5h16v13H4z" />
+          <path d="M12.5 12h5v4h-5z" />
+        </svg>
+        Float video now
+      </button>
+      <p id="feedback" class="feedback" aria-live="polite">
+        Chrome may ask once per site before opening automatically.
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
